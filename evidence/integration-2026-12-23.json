@@ -1,0 +1,42 @@
+{
+  "cancelled": 4078,
+  "active": 123966,
+  "source": "MOLIT API 15126469",
+  "partitions": 1024,
+  "checked_at_kst": "2026-12-23T14:52:35+09:00",
+  "fixture_failed_refresh_preserves_data": true,
+  "districts": 256,
+  "provinces": 16,
+  "fixture_repeat_idempotent": true,
+  "source_rows": 128044,
+  "actual_pilot_unchanged_retry": true,
+  "row_reconciliation_mismatches": 0,
+  "months": [
+    {
+      "received": 34328,
+      "cancelled": 1355,
+      "coverage": 256,
+      "month": "202609"
+    },
+    {
+      "received": 42744,
+      "cancelled": 1508,
+      "coverage": 256,
+      "month": "202610"
+    },
+    {
+      "received": 34727,
+      "cancelled": 929,
+      "coverage": 256,
+      "month": "202611"
+    },
+    {
+      "received": 16245,
+      "cancelled": 286,
+      "incomplete_contract_month": true,
+      "coverage": 256,
+      "month": "202612"
+    }
+  ],
+  "reader_no_trade_access": true
+}
