@@ -6,7 +6,7 @@ const national=[[33.05,124.5],[38.7,131.9]];
 map.fitBounds(national,{padding:[12,12],maxZoom:7});
 const layer=L.layerGroup().addTo(map);let rows=[],meta,selected=null,refreshId=0,drawId=0,lastGridKey='',gridCache=new Map();
 function format(value,key){return value==null?'자료 없음':num(value)+(key==='trades'?'건':key==='median_manwon_m2'?'만원/㎡':'만원')}
-function gridSize(){const z=map.getZoom();return z<7.5?64000:z<8.5?32000:z<9.5?16000:z<10.5?8000:4000}
+function gridSize(){const z=map.getZoom();return z<8.5?32000:z<9.5?16000:z<10.5?8000:4000}
 function filtered(){return rows.filter(x=>!$('province').value||x.province===$('province').value)}
 function resetDetail(){selected=null;$('district').textContent='지역 또는 격자를 선택하세요';$('summary').textContent='지도 또는 순위에서 선택';$('trend').replaceChildren()}
 async function detail(row){selected='region:'+row.code;$('district').textContent=row.province+' '+row.district;$('summary').textContent='거래 '+num(row.trades)+'건 · 중위 '+format(row.median_manwon_m2,'median_manwon_m2');$('trend').replaceChildren();
