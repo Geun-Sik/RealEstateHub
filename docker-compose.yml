@@ -11,7 +11,8 @@ services:
       - pgdata:/var/lib/postgresql/data
       - ./sql/init.sql:/docker-entrypoint-initdb.d/01-estate.sql:ro
       - ./sql/reader.sh:/docker-entrypoint-initdb.d/02-reader.sh:ro
-      - ./sql/grid.sql:/docker-entrypoint-initdb.d/03-grid.sql:ro
+      - ./sql/spatial.sql:/docker-entrypoint-initdb.d/03-spatial.sql:ro
+      - ./sql/grid.sql:/docker-entrypoint-initdb.d/04-grid.sql:ro
     healthcheck:
       test: ["CMD-SHELL","pg_isready -U estate -d estate"]
       interval: 5s

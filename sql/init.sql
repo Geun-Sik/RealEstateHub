@@ -19,7 +19,7 @@ CREATE TABLE silver.trade (
  fingerprint char(64) NOT NULL, occurrence integer NOT NULL CHECK(occurrence>0),
  deal_date date NOT NULL, amount_manwon bigint NOT NULL CHECK(amount_manwon>0),
  area_m2 numeric NOT NULL CHECK(area_m2>0), build_year integer, district_name text,
- apt_name text, floor integer, cancelled boolean NOT NULL, cancel_date text,
+ apt_name text, floor integer, jibun text, cancelled boolean NOT NULL, cancel_date text,
  PRIMARY KEY(code,month,fingerprint,occurrence)
 );
 CREATE INDEX trade_month_region ON silver.trade(month,code) WHERE NOT cancelled;

@@ -25,6 +25,21 @@ Four contract months (Sep–Dec 2026), 256 regions × 4 = 1,024 successful parti
 
 Live demo: https://gsleelab.com/realestate/ (read-only aggregate API; no raw records or management endpoints exposed).
 
-## Zoom-adaptive square grid
-Grid mode uses a fixed EPSG:5179 origin and 32/16/8/4 km map cells (the API also supports 64 km for compatibility). Each district representative point is assigned to exactly one half-open cell. Every cell contains all transactions for included districts, regardless of the clipped viewport; medians are recomputed from actual active transactions, not from district median values. Grid cells are district-level aggregate proxies, not apartment-level geocoding. Region/metric/month filters, zoom subdivision, ranked cells and drill-down into districts are supported. The API reader executes a fixed, parameterized aggregate function; it cannot read individual raw trades.
-Validated November 2026: 37/98/166/208/247 cells across the five scales, all 256 districts and exactly 33,798 active trades at every scale. Median differences against raw-transaction regrouping: zero. Evidence: evidence/grid-2026-12-23.json.
+## Zoom-adaptive named square grid
+
+32/16/8/4/2/1 km map cells (64 km legacy API support), aligned to a fixed EPSG:5179 origin. Each cell is named for the legal eup/myeon/dong with the largest positive polygon intersection area. For repeated winning names within the same legal-dong identity and scale, stable north-to-south, west-to-east numbering is assigned across the entire boundary grid, not the viewport, month or filter. Cells without published boundary intersection are marked with a district and grid coordinate fallback. The displayed names use the original boundary snapshot, not current administrative-code names. Labels at grid centers, ranked cells, region/metric/month filters and drilldown are supported.
+
+Trades are located first by exact current district code, legal dong/ri and normalized parcel number matched to public store records (coordinates from the same parcel, not surveyed apartment positions; ambiguous coordinate clusters more than 120 m apart on either axis are excluded). Missing matches use a legal-dong representative point or public store centroid; remaining unmatched trades use the district representative point. Counts for all three precision levels are explicitly shown. This is **not** an apartment-level surveyed map. Every trade is assigned once; cancellations are retained but excluded from active medians. Grid values are computed from complete cells and actual trades, never medians of medians. Region drilldown displays the whole district trend separately from its cell-specific count.
+
+Sources:
+- [MOLIT legal boundary standard data](https://www.data.go.kr/data/15029173/standard.do), KOGL Type 1; 2023-07-29 VWorld polygons transformed and simplified in [pinned public GeoJSON](https://github.com/KnellBalm/kr-admin-geojson/tree/3a859f2a45be8acf8237d9eefd9565f99cc603da). Later administrative changes are not reflected in these boundary names.
+- [SEMAS public store file](https://www.data.go.kr/data/15083033/fileData.do), 2026-09 snapshot, for parcel and dong representative coordinates.
+- [MOLIT apartment trade API](https://www.data.go.kr/data/15126469/openapi.do), address and transaction amounts.
+
+Reproduce location references using the source ZIP and pinned GeoJSON (save as ignored files under data/raw):
+1. Run python -m app.parcel_source <store.zip> <candidates.csv> to extract only parcel/coordinate columns.
+2. Apply sql/spatial.sql to an existing database, then run python -m app.spatial_seed --boundary /srv/data/raw/legal-emd.geojson --parcels /srv/data/raw/estate-parcel-candidates-202609.csv --backfill as the owner inside the ETL container.
+3. Apply sql/grid.sql, restart API, and verify monthly totals and labels at all scales before deploying frontend. Fresh databases initialize both schema files; reference loading is an explicit setup step.
+4. Scheduled MOLIT ingestion preserves the normalized parcel number for new records, and the fixed reference tables are reused. Refresh references when newer authoritative data is available.
+
+The API reader executes a fixed parameterized aggregate function; it cannot read individual trade or parcel records.

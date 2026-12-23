@@ -1,0 +1,251 @@
+{
+  "boundary_source_commit": "3a859f2a45be8acf8237d9eefd9565f99cc603da",
+  "boundary_source_sha256": "CA8D03B0DF83E5D90F78B83090EF0EF03143C1BE339CCE9C448260005AC1E004",
+  "boundary_polygons": 5065,
+  "labels_1km": 106874,
+  "parcel_reference_count": 1107612,
+  "label_rule": "largest polygon intersection area; stable row number across every cell of a winning legal-dong identity at each scale",
+  "precision": "public same-parcel shop coordinate proxy; dong representative; district representative",
+  "results": [
+    {
+      "month": "202612",
+      "size": 32000,
+      "cells": 108,
+      "trades": 15959.0,
+      "cancelled": 286.0,
+      "parcel": 9597.0,
+      "dong": 6352.0,
+      "district": 10.0
+    },
+    {
+      "month": "202612",
+      "size": 16000,
+      "cells": 260,
+      "trades": 15959.0,
+      "cancelled": 286.0,
+      "parcel": 9597.0,
+      "dong": 6352.0,
+      "district": 10.0
+    },
+    {
+      "month": "202612",
+      "size": 8000,
+      "cells": 518,
+      "trades": 15959.0,
+      "cancelled": 286.0,
+      "parcel": 9597.0,
+      "dong": 6352.0,
+      "district": 10.0
+    },
+    {
+      "month": "202612",
+      "size": 4000,
+      "cells": 1002,
+      "trades": 15959.0,
+      "cancelled": 286.0,
+      "parcel": 9597.0,
+      "dong": 6352.0,
+      "district": 10.0
+    },
+    {
+      "month": "202612",
+      "size": 2000,
+      "cells": 1994,
+      "trades": 15959.0,
+      "cancelled": 286.0,
+      "parcel": 9597.0,
+      "dong": 6352.0,
+      "district": 10.0
+    },
+    {
+      "month": "202612",
+      "size": 1000,
+      "cells": 3694,
+      "trades": 15959.0,
+      "cancelled": 286.0,
+      "parcel": 9597.0,
+      "dong": 6352.0,
+      "district": 10.0
+    },
+    {
+      "month": "202611",
+      "size": 32000,
+      "cells": 112,
+      "trades": 33798.0,
+      "cancelled": 929.0,
+      "parcel": 20703.0,
+      "dong": 13088.0,
+      "district": 7.0
+    },
+    {
+      "month": "202611",
+      "size": 16000,
+      "cells": 276,
+      "trades": 33798.0,
+      "cancelled": 929.0,
+      "parcel": 20703.0,
+      "dong": 13088.0,
+      "district": 7.0
+    },
+    {
+      "month": "202611",
+      "size": 8000,
+      "cells": 561,
+      "trades": 33798.0,
+      "cancelled": 929.0,
+      "parcel": 20703.0,
+      "dong": 13088.0,
+      "district": 7.0
+    },
+    {
+      "month": "202611",
+      "size": 4000,
+      "cells": 1105,
+      "trades": 33798.0,
+      "cancelled": 929.0,
+      "parcel": 20703.0,
+      "dong": 13088.0,
+      "district": 7.0
+    },
+    {
+      "month": "202611",
+      "size": 2000,
+      "cells": 2221,
+      "trades": 33798.0,
+      "cancelled": 929.0,
+      "parcel": 20703.0,
+      "dong": 13088.0,
+      "district": 7.0
+    },
+    {
+      "month": "202611",
+      "size": 1000,
+      "cells": 4394,
+      "trades": 33798.0,
+      "cancelled": 929.0,
+      "parcel": 20703.0,
+      "dong": 13088.0,
+      "district": 7.0
+    },
+    {
+      "month": "202610",
+      "size": 32000,
+      "cells": 115,
+      "trades": 41236.0,
+      "cancelled": 1508.0,
+      "parcel": 25009.0,
+      "dong": 16209.0,
+      "district": 18.0
+    },
+    {
+      "month": "202610",
+      "size": 16000,
+      "cells": 285,
+      "trades": 41236.0,
+      "cancelled": 1508.0,
+      "parcel": 25009.0,
+      "dong": 16209.0,
+      "district": 18.0
+    },
+    {
+      "month": "202610",
+      "size": 8000,
+      "cells": 574,
+      "trades": 41236.0,
+      "cancelled": 1508.0,
+      "parcel": 25009.0,
+      "dong": 16209.0,
+      "district": 18.0
+    },
+    {
+      "month": "202610",
+      "size": 4000,
+      "cells": 1136,
+      "trades": 41236.0,
+      "cancelled": 1508.0,
+      "parcel": 25009.0,
+      "dong": 16209.0,
+      "district": 18.0
+    },
+    {
+      "month": "202610",
+      "size": 2000,
+      "cells": 2281,
+      "trades": 41236.0,
+      "cancelled": 1508.0,
+      "parcel": 25009.0,
+      "dong": 16209.0,
+      "district": 18.0
+    },
+    {
+      "month": "202610",
+      "size": 1000,
+      "cells": 4570,
+      "trades": 41236.0,
+      "cancelled": 1508.0,
+      "parcel": 25009.0,
+      "dong": 16209.0,
+      "district": 18.0
+    },
+    {
+      "month": "202609",
+      "size": 32000,
+      "cells": 113,
+      "trades": 32973.0,
+      "cancelled": 1355.0,
+      "parcel": 20084.0,
+      "dong": 12876.0,
+      "district": 13.0
+    },
+    {
+      "month": "202609",
+      "size": 16000,
+      "cells": 273,
+      "trades": 32973.0,
+      "cancelled": 1355.0,
+      "parcel": 20084.0,
+      "dong": 12876.0,
+      "district": 13.0
+    },
+    {
+      "month": "202609",
+      "size": 8000,
+      "cells": 548,
+      "trades": 32973.0,
+      "cancelled": 1355.0,
+      "parcel": 20084.0,
+      "dong": 12876.0,
+      "district": 13.0
+    },
+    {
+      "month": "202609",
+      "size": 4000,
+      "cells": 1106,
+      "trades": 32973.0,
+      "cancelled": 1355.0,
+      "parcel": 20084.0,
+      "dong": 12876.0,
+      "district": 13.0
+    },
+    {
+      "month": "202609",
+      "size": 2000,
+      "cells": 2231,
+      "trades": 32973.0,
+      "cancelled": 1355.0,
+      "parcel": 20084.0,
+      "dong": 12876.0,
+      "district": 13.0
+    },
+    {
+      "month": "202609",
+      "size": 1000,
+      "cells": 4375,
+      "trades": 32973.0,
+      "cancelled": 1355.0,
+      "parcel": 20084.0,
+      "dong": 12876.0,
+      "district": 13.0
+    }
+  ]
+}

@@ -27,6 +27,12 @@ def decode_page(raw):
     items=[{child.tag:(child.text or "").strip() for child in item} for item in root.findall("./body/items/item")]
     return int(total),items
 
+def normalized_jibun(value):
+    value=re.sub(r"\s+","",value or "")
+    m=re.fullmatch(r"(산)?(\d+)(?:-(\d+))?",value)
+    if not m: return None
+    return (m[1] or "")+str(int(m[2]))+("-"+str(int(m[3])) if m[3] and int(m[3]) else "")
+
 def normalize(item,code,month):
     if item.get("sggCd") and item["sggCd"]!=code:
         raise ValueError("Wrong region")
@@ -42,7 +48,7 @@ def normalize(item,code,month):
     f=digest(json.dumps(item,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode())
     return (f,date,amount,area,int(item["buildYear"]) if item.get("buildYear","").isdigit() else None,
             item.get("umdNm",""),item.get("aptNm",""),int(item["floor"]) if re.fullmatch(r"-?\d+",item.get("floor","")) else None,
-            cancelled,cancel_date or None)
+            normalized_jibun(item.get("jibun","")),cancelled,cancel_date or None)
 
 def collect(code,month,session=None):
     key=os.environ.get("MOLIT_API_KEY","").strip()
@@ -92,7 +98,7 @@ def collect(code,month,session=None):
         if not prior or prior[0].strip()!=normalized_sha:
             c.execute("delete from silver.trade where code=%s and month=%s",(code,month))
             if rows:
-                execute_values(c,"insert into silver.trade(code,month,fingerprint,occurrence,deal_date,amount_manwon,area_m2,build_year,district_name,apt_name,floor,cancelled,cancel_date) values %s",rows)
+                execute_values(c,"insert into silver.trade(code,month,fingerprint,occurrence,deal_date,amount_manwon,area_m2,build_year,district_name,apt_name,floor,jibun,cancelled,cancel_date) values %s",rows)
         c.execute("""insert into audit.partition(code,month,source_count,cancelled_count,pages,raw_sha256,normalized_sha256)
           values(%s,%s,%s,%s,%s,%s,%s) on conflict(code,month) do update set
           observed_at=now(),source_count=excluded.source_count,cancelled_count=excluded.cancelled_count,

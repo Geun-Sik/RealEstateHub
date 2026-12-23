@@ -17,7 +17,7 @@ def regions(month:str=Query(pattern=r"^[0-9]{6}$")):
        from silver.region r left join mart.region_month m on m.code=r.code and m.month=%s order by r.code""",(month,))
 @app.get("/api/grid")
 def grid(month:str=Query(pattern=r"^[0-9]{6}$"),size_m:int=Query(default=32000),province:str=Query(default="",max_length=30)):
-    if size_m not in {64000,32000,16000,8000,4000}:
+    if size_m not in {64000,32000,16000,8000,4000,2000,1000}:
         raise HTTPException(status_code=422,detail="Unsupported grid size")
     return query("select * from mart.grid_month(%s,%s,%s)",(month,size_m,province))
 
