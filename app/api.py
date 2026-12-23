@@ -15,6 +15,12 @@ def meta():
 def regions(month:str=Query(pattern=r"^[0-9]{6}$")):
     return query("""select r.code,r.province,r.district,r.lon,r.lat,m.trades,m.median_manwon,m.median_manwon_m2,m.cancelled_count,m.observed_at
        from silver.region r left join mart.region_month m on m.code=r.code and m.month=%s order by r.code""",(month,))
+@app.get("/api/grid")
+def grid(month:str=Query(pattern=r"^[0-9]{6}$"),size_m:int=Query(default=32000),province:str=Query(default="",max_length=30)):
+    if size_m not in {64000,32000,16000,8000,4000}:
+        raise HTTPException(status_code=422,detail="Unsupported grid size")
+    return query("select * from mart.grid_month(%s,%s,%s)",(month,size_m,province))
+
 @app.get("/api/trend")
 def trend(code:str=Query(pattern=r"^[0-9]{5}$")):
     return query("""select month,trades,median_manwon,median_manwon_m2,cancelled_count,observed_at from mart.region_month where code=%s order by month""",(code,))

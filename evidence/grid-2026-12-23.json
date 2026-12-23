@@ -1,0 +1,44 @@
+{
+  "median_mismatches": 0,
+  "levels": [
+    {
+      "active": 33798.0,
+      "size_m": 64000,
+      "covered": 256.0,
+      "cells": 37,
+      "regions": 256.0
+    },
+    {
+      "active": 33798.0,
+      "size_m": 32000,
+      "covered": 256.0,
+      "cells": 98,
+      "regions": 256.0
+    },
+    {
+      "active": 33798.0,
+      "size_m": 16000,
+      "covered": 256.0,
+      "cells": 166,
+      "regions": 256.0
+    },
+    {
+      "active": 33798.0,
+      "size_m": 8000,
+      "covered": 256.0,
+      "cells": 208,
+      "regions": 256.0
+    },
+    {
+      "active": 33798.0,
+      "size_m": 4000,
+      "covered": 256.0,
+      "cells": 247,
+      "regions": 256.0
+    }
+  ],
+  "reader_raw_access": false,
+  "province_districts": 25,
+  "month": "202611",
+  "province": "서울특별시"
+}

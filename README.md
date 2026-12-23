@@ -24,3 +24,7 @@ Run unit tests in worker container with the tests directory mounted read-only. D
 Four contract months (Sep–Dec 2026), 256 regions × 4 = 1,024 successful partitions, 128,044 received rows, 4,078 cancelled, 123,966 active. Database total and each partition match the source counts. Dec is incomplete and report delay can revise prior months. API runs under a read-only database role without permission to read the individual silver.trade table.
 
 Live demo: https://gsleelab.com/realestate/ (read-only aggregate API; no raw records or management endpoints exposed).
+
+## Zoom-adaptive square grid
+Grid mode uses a fixed EPSG:5179 origin and 64/32/16/8/4 km cells. Each district representative point is assigned to exactly one half-open cell. Every cell contains all transactions for included districts, regardless of the clipped viewport; medians are recomputed from actual active transactions, not from district median values. Grid cells are district-level aggregate proxies, not apartment-level geocoding. Region/metric/month filters, zoom subdivision, ranked cells and drill-down into districts are supported. The API reader executes a fixed, parameterized aggregate function; it cannot read individual raw trades.
+Validated November 2026: 37/98/166/208/247 cells across the five scales, all 256 districts and exactly 33,798 active trades at every scale. Median differences against raw-transaction regrouping: zero. Evidence: evidence/grid-2026-12-23.json.
