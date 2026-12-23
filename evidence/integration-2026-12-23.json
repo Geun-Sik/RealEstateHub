@@ -38,5 +38,19 @@
       "month": "202612"
     }
   ],
-  "reader_no_trade_access": true
+  "reader_no_trade_access": true,
+  "airflow_verification": {
+    "source_counts_unchanged": true,
+    "run_id": "portfolio-verification-20261223",
+    "dag_schedule_kst": "03:30 daily",
+    "end_utc": "2026-12-23T05:56:32.303957Z",
+    "start_utc": "2026-12-23T05:55:57.796151Z",
+    "partitions_refreshed": 512,
+    "state": "success",
+    "tasks": [
+      "prepare:success",
+      "refresh[0]:success",
+      "refresh[1]:success"
+    ]
+  }
 }
