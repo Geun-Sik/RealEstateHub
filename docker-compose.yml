@@ -1,0 +1,60 @@
+name: realestatehub
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_DB: estate
+      POSTGRES_USER: estate
+      POSTGRES_PASSWORD: ${REAL_ESTATE_DB_PASSWORD:-demo_real_estate_local_only}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/01-estate.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U estate -d estate"]
+      interval: 5s
+      retries: 20
+  api:
+    build: .
+    environment:
+      ESTATE_DSN: postgresql://estate:${REAL_ESTATE_DB_PASSWORD:-demo_real_estate_local_only}@db/estate
+    ports: ["127.0.0.1:8097:8000"]
+    volumes: ["./data:/srv/data:ro","./app:/srv/app:ro","./frontend:/srv/frontend:ro"]
+    depends_on:
+      db:
+        condition: service_healthy
+  worker:
+    profiles: ["worker"]
+    build: .
+    command: ["python","-m","app.pipeline","--help"]
+    environment:
+      ESTATE_DSN: postgresql://estate:${REAL_ESTATE_DB_PASSWORD:-demo_real_estate_local_only}@db/estate
+      MOLIT_API_KEY: ${MOLIT_API_KEY:-}
+    volumes: ["./data:/srv/data","./app:/srv/app:ro"]
+    depends_on:
+      db:
+        condition: service_healthy
+  airflow:
+    profiles: ["airflow"]
+    image: apache/airflow:2.10.5-python3.11
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://estate:${REAL_ESTATE_DB_PASSWORD:-demo_real_estate_local_only}@db/airflow
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      PYTHONPATH: /srv
+      ESTATE_DSN: postgresql://estate:${REAL_ESTATE_DB_PASSWORD:-demo_real_estate_local_only}@db/estate
+      MOLIT_API_KEY: ${MOLIT_API_KEY:-}
+    ports: ["127.0.0.1:8087:8080"]
+    volumes:
+      - airflowlogs:/opt/airflow/logs
+      - ./dags:/opt/airflow/dags:ro
+      - ./app:/srv/app:ro
+      - ./data:/srv/data
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:
+  airflowlogs:
