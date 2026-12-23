@@ -6,9 +6,11 @@ services:
       POSTGRES_DB: estate
       POSTGRES_USER: estate
       POSTGRES_PASSWORD: ${REAL_ESTATE_DB_PASSWORD:-demo_real_estate_local_only}
+      ESTATE_READ_PASSWORD: ${REAL_ESTATE_READ_PASSWORD:-demo_estate_reader_local_only}
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./sql/init.sql:/docker-entrypoint-initdb.d/01-estate.sql:ro
+      - ./sql/reader.sh:/docker-entrypoint-initdb.d/02-reader.sh:ro
     healthcheck:
       test: ["CMD-SHELL","pg_isready -U estate -d estate"]
       interval: 5s
@@ -16,9 +18,9 @@ services:
   api:
     build: .
     environment:
-      ESTATE_DSN: postgresql://estate:${REAL_ESTATE_DB_PASSWORD:-demo_real_estate_local_only}@db/estate
+      ESTATE_DSN: postgresql://estate_reader:${REAL_ESTATE_READ_PASSWORD:-demo_estate_reader_local_only}@db/estate
     ports: ["127.0.0.1:8097:8000"]
-    volumes: ["./data:/srv/data:ro","./app:/srv/app:ro","./frontend:/srv/frontend:ro"]
+    volumes: ["./app:/srv/app:ro","./frontend:/srv/frontend:ro"]
     depends_on:
       db:
         condition: service_healthy
@@ -37,11 +39,13 @@ services:
     profiles: ["airflow"]
     image: apache/airflow:2.10.5-python3.11
     command: standalone
+    mem_limit: 2g
+    cpus: 1.5
     environment:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://estate:${REAL_ESTATE_DB_PASSWORD:-demo_real_estate_local_only}@db/airflow
-      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__CORE__PARALLELISM: "1"
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
       PYTHONPATH: /srv
       ESTATE_DSN: postgresql://estate:${REAL_ESTATE_DB_PASSWORD:-demo_real_estate_local_only}@db/estate

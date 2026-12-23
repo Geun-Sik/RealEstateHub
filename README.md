@@ -19,3 +19,6 @@
 
 Local map http://localhost:8097/ ; Airflow http://localhost:8087/ (optional).
 Run unit tests in worker container with the tests directory mounted read-only. Do not expose administrative services.
+
+## Verified integration 2026-12-23
+Four contract months (Sep–Dec 2026), 256 regions × 4 = 1,024 successful partitions, 128,044 received rows, 4,078 cancelled, 123,966 active. Database total and each partition match the source counts. Dec is incomplete and report delay can revise prior months. API runs under a read-only database role without permission to read the individual silver.trade table.
